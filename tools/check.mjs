@@ -106,6 +106,13 @@ for (const [page, text] of html) {
   if (text.includes('{{')) problems.push(`[${page}] 还有 {{ }} 模板占位符`);
 }
 
+// 统计代码：漏一页，GA4 就少一页数据
+for (const [page, text] of html) {
+  if (!/G-50ESSVYCF8/.test(text)) {
+    problems.push(`[${page}] 缺少 GA4 统计代码（G-50ESSVYCF8）`);
+  }
+}
+
 if (problems.length) {
   console.error(`发现 ${problems.length} 个问题：`);
   for (const p of problems) console.error(` - ${p}`);
