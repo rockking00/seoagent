@@ -108,7 +108,7 @@ for (const [page, text] of html) {
 
 // 统计代码：漏一页，GA4 就少一页数据
 for (const [page, text] of html) {
-  if (!/G-50ESSVYCF8/.test(text)) {
+  if (!/G-TJB9E75BZ4/.test(text)) {
     problems.push(`[${page}] 缺少 GA4 统计代码（G-50ESSVYCF8）`);
   }
 }
